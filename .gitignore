@@ -1,73 +1,22 @@
-# -----------------------------
 # Python
-# -----------------------------
-venv/
-.venv/
 __pycache__/
-*.py[cod]
-*.pyo
-*.pyd
+*.pyc
 .pytest_cache/
-.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.db
 
-# -----------------------------
-# Environment Variables
-# -----------------------------
-.env
-.env.*
-!.env.example
-
-# -----------------------------
 # Node
-# -----------------------------
 node_modules/
-npm-debug.log*
+frontend/dist/
 
-# -----------------------------
-# Build
-# -----------------------------
-dist/
-build/
+# Secrets & local data: never commit personal files or keys
+.env
+backend/.env
+backend/uploads/
+backend/data/
 
-# -----------------------------
-# IDE
-# -----------------------------
+.DS_Store
 .vscode/
 .idea/
-
-# -----------------------------
-# OS
-# -----------------------------
-.DS_Store
-Thumbs.db
-
-# -----------------------------
-# Database
-# -----------------------------
-*.db
-*.sqlite
-*.sqlite3
-
-# -----------------------------
-# Uploads & Generated Data
-# -----------------------------
-backend/uploads/
-backend/data/faiss_index/
-backend/data/policies/
-
-# -----------------------------
-# Logs
-# -----------------------------
-*.log
-
-# -----------------------------
-# Coverage
-# -----------------------------
-.coverage
-htmlcov/
-
-# -----------------------------
-# Misc
-# -----------------------------
-*.tmp
-*.bak
