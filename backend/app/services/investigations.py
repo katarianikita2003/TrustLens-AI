@@ -7,7 +7,6 @@ from sqlalchemy.orm import Session
 
 from app.db.models import Batch, Investigation, InvestigationEvent
 from app.db.session import SessionLocal
-from app.graph.workflow import run_pipeline
 from app.services.images import dhash, hamming
 
 log = logging.getLogger("trustlens.pipeline")
@@ -60,6 +59,10 @@ def execute_investigation(investigation_id: int) -> None:
                 s.commit()
             finally:
                 s.close()
+
+        from app.graph.workflow import (
+            run_pipeline,  # lazy: LangGraph import is slow on small instances
+        )
 
         listing = {"title": inv.title, "description": inv.description, "category": inv.category, "price": inv.price}
         report = run_pipeline(listing, image_bytes, duplicates, emit)
