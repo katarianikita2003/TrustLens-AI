@@ -40,6 +40,8 @@ async def lifespan(app: FastAPI):
     bootstrap()
     if settings.ENV != "test":
         _seed_demo_listings()
+        # Warm the agent graph off the request path so the port binds fast (Render health checks).
+        threading.Thread(target=lambda: __import__("app.graph.workflow"), daemon=True).start()
     log.info("TrustLens ready | engine=%s", settings.GEMINI_MODEL if settings.llm_enabled else "offline-rules")
     yield
 
